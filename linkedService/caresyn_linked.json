@@ -1,0 +1,10 @@
+{
+	"name": "caresyn_linked",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://caresynstorages.dfs.core.windows.net/"
+		}
+	}
+}
