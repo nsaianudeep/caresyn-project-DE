@@ -53,7 +53,7 @@
 						"referenceName": "postgre_parque_sink",
 						"type": "DatasetReference",
 						"parameters": {
-							"Container": "destination",
+							"Container": "caresyn-destination",
 							"folder": "test"
 						}
 					}
