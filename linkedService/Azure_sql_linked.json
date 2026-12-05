@@ -1,0 +1,23 @@
+{
+	"name": "Azure_sql_linked",
+	"properties": {
+		"annotations": [],
+		"type": "AzureSqlDatabase",
+		"typeProperties": {
+			"server": "caresyn-sql-db.database.windows.net",
+			"database": "Caresyn-SQL-DB",
+			"encrypt": "mandatory",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "nsaianudeep",
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "AzureKeyVault1",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "Azure-sql-password"
+			}
+		}
+	}
+}
