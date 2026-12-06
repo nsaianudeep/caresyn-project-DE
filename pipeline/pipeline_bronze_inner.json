@@ -197,10 +197,49 @@
 					"referenceName": "AzureDatabricks_linked_services",
 					"type": "LinkedServiceReference"
 				}
+			},
+			{
+				"name": "update_sucess",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "landing_to_bronze_to_silver",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "Azure_sql_linked",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": {
+								"value": "update ctrl.audit_log\nset status=\"sucess\" and records_written= @{activity('bronze_to_silver').output.runOutput},end_time=SYSUTCDATETIME()\nWHERE table_id='@{pipeline().parameters.table_id}' and adf_run_id='@{pipeline().parameters.adf_run_id}'",
+								"type": "Expression"
+							}
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
 			}
 		],
 		"parameters": {
 			"table_id": {
+				"type": "string"
+			},
+			"adf_run_id": {
 				"type": "string"
 			}
 		},
